@@ -28,7 +28,7 @@ jobs:
 
       - name: Sync files to InfinityFree via FTP
         env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_HOST: ftpupload.net
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
