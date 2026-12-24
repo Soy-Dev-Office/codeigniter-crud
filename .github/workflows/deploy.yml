@@ -32,7 +32,7 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
-          lftp -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" <<EOF
+          lftp -u "$FTP_USER","$FTP_PASS" ftpupload.net <<EOF
           set ssl:verify-certificate no
           set ftp:passive-mode true
           set net:max-retries 3
