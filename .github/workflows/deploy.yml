@@ -26,25 +26,11 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
 
-      - name: Sync files to InfinityFree via FTP
-        env:
-          FTP_HOST: ftpupload.net
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASS: ${{ secrets.FTP_PASS }}
-        run: |
-          lftp -u "$FTP_USER","$FTP_PASS" ftpupload.net <<EOF
-          set ssl:verify-certificate no
-          set ftp:passive-mode true
-          set net:max-retries 3
-          set net:reconnect-interval-base 5
-          mirror -R --delete --verbose --parallel=1 \
-            --exclude-glob .git* \
-            --exclude-glob .github* \
-            --exclude-glob .env \
-            --exclude-glob tests/ \
-            --exclude-glob writable/logs/* \
-            --exclude-glob writable/cache/* \
-            --exclude-glob writable/session/* \
-            ./ /htdocs
-          bye
-          EOF
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: /htdocs/
